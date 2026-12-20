@@ -62,6 +62,7 @@ from linkedin_mcp_server.linkedin.job_policy import (
 )
 from linkedin_mcp_server.linkedin.link_metadata import Reference, dedupe_references
 from linkedin_mcp_server.linkedin.navigation import PageNavigator
+from linkedin_mcp_server.linkedin.geo import resolve_geo_id
 from linkedin_mcp_server.linkedin.search_urls import build_job_search_url
 from linkedin_mcp_server.linkedin.session import NAV_DELAY
 from linkedin_mcp_server.linkedin.text import (
@@ -398,6 +399,8 @@ class JobReader:
         to_dismiss = set(normalize_dismiss_ids(dismiss_ids))
         dismissed: dict[str, str] = {}
         clicks = 0
+        if location:
+            location = await resolve_geo_id(location) or location
         base_url = build_job_search_url(
             keywords,
             location=location,

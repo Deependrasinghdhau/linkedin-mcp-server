@@ -275,17 +275,21 @@ def register_job_tools(
         Returns job_ids that can be passed to get_job_details for full info.
 
         LinkedIn is moving accounts to a redesigned job search, which keeps
-        only the keywords, date_posted, easy_apply and paging. It drops the
-        filters marked "Classic search only" and reports them in section_errors
-        as filters_dropped. When it drops the location or work type, search
-        again with them in the keywords ("remote python developer in Lyon") and
-        keep doing so; words such as "senior" or "internship" there narrow the
-        results too. Quotes do not make a phrase exact on that search.
+        only the keywords, location (as a geo id, see below), date_posted,
+        easy_apply and paging. It drops the filters marked "Classic search
+        only" and reports them in section_errors as filters_dropped. When it
+        drops the work type, search again with it in the keywords ("remote
+        python developer") and keep doing so; words such as "senior" or
+        "internship" there narrow the results too. Quotes do not make a phrase
+        exact on that search.
 
         Args:
             keywords: Search keywords (e.g., "software engineer", "data scientist")
             ctx: FastMCP context for progress reporting
-            location: Optional location filter (e.g., "San Francisco", "Remote"). Classic search only.
+            location: Optional location: a place name (e.g., "Gurugram", "San Francisco") or a
+                LinkedIn geo id (e.g., "90009626" for Greater Delhi Area). A name is looked up
+                to its geo id, which both search versions keep; if the lookup fails the name
+                is sent as text, which only the classic search keeps.
             max_pages: Maximum number of result pages to load (1-10, default 3)
             date_posted: Filter by posting date (past_hour, past_24_hours, past_week, past_month)
             job_type: Filter by job type, comma-separated (full_time, part_time, contract, temporary, volunteer, internship, other). Classic search only.
